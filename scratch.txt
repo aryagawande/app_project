@@ -1,0 +1,2 @@
+/* ADD THIS TO THE END OF c:\Users\Arya\Desktop\app_project\static\style.css */
+/* OR WE CAN JUST MULTI-REPLACE TO ADD IT TO style.css */

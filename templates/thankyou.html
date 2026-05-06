@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+{% block title %}Thank You{% endblock %}
+{% block content %}
+<div class="thankyou-wrapper">
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="thankyou-card slide-in-1">
+        <!-- Animated Checkmark -->
+        <div class="checkmark-circle">
+            <div class="background"></div>
+            <div class="checkmark draw"></div>
+        </div>
+
+        <h2 class="thankyou-msg">{{ t['thank_you'] }}</h2>
+        
+        {% if last_tx %}
+        <div class="tx-summary">
+            <h3>{{ t['tx_summary'] }}</h3>
+            <p><strong>{{ last_tx.type }}</strong></p>
+            {% if last_tx.amount > 0 %}
+            <p>{{ t['amount'] }}: <span class="neon-text">${{ last_tx.amount }}</span></p>
+            {% endif %}
+            <p>{{ t['new_balance'] }}: <span class="neon-green">${{ last_tx.balance }}</span></p>
+        </div>
+        {% endif %}
+
+        <p class="subtitle">{{ t['redirecting'] }} <span id="countdown" class="neon-text">10</span>...</p>
+
+        <div class="form-actions mt-4">
+            <a href="{{ url_for('dashboard') }}" class="action-btn secondary-btn">{{ t['another_tx'] }}</a>
+            <a href="{{ url_for('logout') }}" class="action-btn primary-btn">{{ t['logout'] }}</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Confetti Animation
+    const confettiContainer = document.getElementById('confetti');
+    const colors = ['#00f3ff', '#9d00ff', '#00ff66', '#ff003c', '#fff200'];
+    
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        confettiContainer.appendChild(confetti);
+    }
+
+    // Countdown Timer
+    let seconds = 10;
+    const countdownEl = document.getElementById('countdown');
+    const timer = setInterval(() => {
+        seconds--;
+        countdownEl.innerText = seconds;
+        if (seconds <= 0) {
+            clearInterval(timer);
+            window.location.href = "{{ url_for('logout') }}";
+        }
+    }, 1000);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-header text-center">
+    <h2>{{ t['welcome'] }}</h2>
+    <p class="subtitle">Please select a transaction</p>
+</div>
+<div class="dashboard-grid">
+    <a href="{{ url_for('option', action='deposit') }}" class="menu-btn left-menu"><span class="btn-text">{{ t['deposit'] }}</span><span class="btn-arrow">&lt;</span></a>
+    <a href="{{ url_for('option', action='withdraw') }}" class="menu-btn right-menu"><span class="btn-arrow">&gt;</span><span class="btn-text">{{ t['withdraw'] }}</span></a>
+    
+    <a href="{{ url_for('option', action='balance') }}" class="menu-btn left-menu"><span class="btn-text">{{ t['balance'] }}</span><span class="btn-arrow">&lt;</span></a>
+    <a href="{{ url_for('option', action='mini') }}" class="menu-btn right-menu"><span class="btn-arrow">&gt;</span><span class="btn-text">{{ t['mini'] }}</span></a>
+    
+    <a href="{{ url_for('option', action='transfer') }}" class="menu-btn left-menu"><span class="btn-text">{{ t['transfer'] }}</span><span class="btn-arrow">&lt;</span></a>
+    <a href="{{ url_for('option', action='pin') }}" class="menu-btn right-menu"><span class="btn-arrow">&gt;</span><span class="btn-text">{{ t['pin'] }}</span></a>
+    
+    <a href="{{ url_for('option', action='bill') }}" class="menu-btn left-menu"><span class="btn-text">{{ t['bill'] }}</span><span class="btn-arrow">&lt;</span></a>
+    <a href="{{ url_for('logout') }}" class="menu-btn right-menu cancel-btn"><span class="btn-arrow">&gt;</span><span class="btn-text">{{ t['logout'] }}</span></a>
+</div>
+{% endblock %}

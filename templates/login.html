@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+{% block title %}ATM Login{% endblock %}
+{% block content %}
+<!-- Use a specific body class or full-container class for the background if we want the entire page gradient, but since this is inside layout, we can just apply a class to the screen content -->
+<div class="login-wrapper">
+    <div class="global-bank-header">
+        Welcome to Global Bank
+    </div>
+    <div class="login-card {% if blocked %}blocked-card{% else %}pulse-anim{% endif %}">
+        <div class="bank-logo">
+            <div class="logo-icon">GB</div>
+        </div>
+        
+        {% if blocked %}
+            <div class="blocked-message">
+                <h2 class="error-text">CARD BLOCKED</h2>
+                <p>Too many incorrect attempts. Please contact your branch.</p>
+            </div>
+        {% else %}
+            <p class="subtitle">Please enter your 4-digit PIN</p>
+            <form method="POST" action="/" class="atm-form login-form" id="loginForm">
+                <input type="password" name="pin" id="pin-input" placeholder="••••" maxlength="4" autocomplete="off" required autofocus class="glowing-input pin-display" pattern="\d{4}" inputmode="numeric">
+                
+                <!-- On-screen Numeric Keypad -->
+                <div class="keypad">
+                    <button type="button" class="keypad-btn" data-val="1">1</button>
+                    <button type="button" class="keypad-btn" data-val="2">2</button>
+                    <button type="button" class="keypad-btn" data-val="3">3</button>
+                    <button type="button" class="keypad-btn" data-val="4">4</button>
+                    <button type="button" class="keypad-btn" data-val="5">5</button>
+                    <button type="button" class="keypad-btn" data-val="6">6</button>
+                    <button type="button" class="keypad-btn" data-val="7">7</button>
+                    <button type="button" class="keypad-btn" data-val="8">8</button>
+                    <button type="button" class="keypad-btn" data-val="9">9</button>
+                    <button type="button" class="keypad-btn clear-btn" id="clearBtn">CLR</button>
+                    <button type="button" class="keypad-btn" data-val="0">0</button>
+                    <button type="submit" class="keypad-btn enter-btn">ENT</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const pinInput = document.getElementById('pin-input');
+        const keys = document.querySelectorAll('.keypad-btn[data-val]');
+        const clearBtn = document.getElementById('clearBtn');
+        const loginForm = document.getElementById('loginForm');
+
+        if(pinInput) {
+            keys.forEach(key => {
+                key.addEventListener('click', () => {
+                    if (pinInput.value.length < 4) {
+                        pinInput.value += key.getAttribute('data-val');
+                    }
+                });
+            });
+
+            clearBtn.addEventListener('click', () => {
+                pinInput.value = '';
+            });
+        }
+    });
+</script>
+{% endblock %}

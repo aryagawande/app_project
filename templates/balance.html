@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}{{ t['balance'] }}{% endblock %}
+{% block content %}
+<div class="balance-container text-center">
+    <h2>{{ t['balance'] }}</h2>
+    <div class="balance-display">
+        <span class="currency">$</span>
+        <span class="amount">{{ balance }}</span>
+    </div>
+    <div class="form-actions mt-4">
+        <a href="{{ url_for('dashboard') }}" class="action-btn secondary-btn">{{ t['back'] }}</a>
+    </div>
+</div>
+{% endblock %}

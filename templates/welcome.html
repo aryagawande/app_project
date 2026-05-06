@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card welcome-card">
+        <div class="bank-logo">
+            <div class="logo-icon">SB</div>
+        </div>
+        <h2 class="welcome-title">Hello, <span class="neon-text">{{ name }}</span>!<br>How can I help you today?</h2>
+        
+        <form method="POST" class="atm-form lang-form">
+            <div class="lang-options">
+                <button type="submit" name="lang" value="en" class="lang-btn btn-english slide-in-1">
+                    <span class="flag">🇬🇧</span> English
+                </button>
+                <button type="submit" name="lang" value="hi" class="lang-btn btn-hindi slide-in-2">
+                    <span class="flag">🇮🇳</span> हिंदी
+                </button>
+                <button type="submit" name="lang" value="mr" class="lang-btn btn-marathi slide-in-3">
+                    <span class="flag">🇮🇳</span> मराठी
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
